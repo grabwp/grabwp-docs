@@ -70,6 +70,64 @@ Do not move the folder while the plugin is active, and take a full backup of the
 - Back up the whole data folder (and the Pro folders) together with your database. A site is not complete without its files.
 - Do not edit `tenants.php` or the config files by hand. Use wp-admin or [WP-CLI](/manage-sites/wp-cli).
 
+{/*
+Draft for the unreleased D93 change. Do not publish until the change ships and
+the released version and instructions have been checked again.
+
+## Move your site to another server
+
+Take a complete backup before moving. Keep the old server and its files until
+you have checked the new site. Ask your host for help if you are not comfortable
+working with server files or databases.
+
+1. Copy the WordPress files, including the entire wp-content folder, and the
+   main WordPress database. Include the GrabWP data, Pro config and SQLite
+   folders, including hidden files. Copy any custom folder outside wp-content as
+   well. Copy each separate MySQL database used by a site.
+2. Keep wp-content/grabwp-tenancy-pro/config.php from the old server. It holds
+   the GrabWP salt, a key used to unlock saved secrets such as database passwords
+   and storage credentials. Keep this file private. Do not generate a new salt
+   or share its value when asking for help.
+3. Check wp-config.php on the new server. Preserve the old
+   GRABWP_TENANCY_SALT line if it was set, and preserve the
+   GRABWP_TENANCY_SQLITE_FILE_HASHED setting if used. Do not copy database
+   connection settings blindly: the new host may need different values.
+4. Check custom folder paths under Tenancy > Pro Settings > Directories and
+   update paths that point to the old server. If a configured folder is missing,
+   GrabWP warns and falls back to a default folder. A SQLite site may stop if
+   its database cannot be located safely. If domain symlinks are enabled, use
+   Sync All Tenant Domain Symlinks under Pro Settings > Symlink. Use Fix All
+   Tenant Broken Symlinks there if plugin or theme links are broken.
+5. Ask your host to reset PHP's opcode cache if copied PHP files still appear
+   to use old settings. Check the main site and each customer site, including
+   database connections and saved storage settings, before retiring the old
+   server.
+
+If a notice says the wp-config.php salt does not match the key saved with the
+GrabWP data, read the whole notice. When it says GrabWP is using the saved key,
+it recommends removing the mismatched GRABWP_TENANCY_SALT line. When it warns
+that passwords or SQLite sites may not work, it recommends copying that line
+from the old server or removing it. Back up wp-config.php first and ask your
+host for help if needed. Do not post either key.
+
+If GrabWP says its encryption key cannot be saved, make
+wp-content/grabwp-tenancy-pro writable and reload the admin page. Until then,
+saved passwords depend on the WordPress security keys. If the notice says the
+passwords were locked with a key from another server, copy the old server's
+wp-content/grabwp-tenancy-pro/config.php to the same location and reload. An
+older config.php under wp-content/uploads/grabwp-tenancy-pro may be ignored
+when another config exists in the default location; retain both copies and ask
+for help identifying the correct file.
+
+If a SQLite site shows "Site temporarily unavailable" and asks the owner to
+check its database files, check the configured SQLite folder and the affected
+site's folder. GrabWP can use the only database file when the expected filename
+is missing. If several candidates exist, it stops the site instead of choosing
+one. Keep a backup of every file, including SQLite sidecars, and ask your host
+or support to identify the correct database before moving any files. A 503 can
+also have other causes; see /help/site-shows-temporarily-unavailable.
+*/}
+
 ## Related
 
 - [Install GrabWP](/manage-sites/install)
