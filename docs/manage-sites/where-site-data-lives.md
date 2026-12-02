@@ -72,7 +72,9 @@ Do not move the folder while the plugin is active, and take a full backup of the
 
 {/*
 Draft for the unreleased D93 change. Do not publish until the change ships and
-the released version and instructions have been checked again.
+the released version and instructions have been checked again. When unhiding,
+set the real "since" release version and last_verified_date, and update
+static/llms.txt.
 
 ## Move your site to another server
 
@@ -109,13 +111,25 @@ working with server files or databases.
    database connections and saved storage settings, before retiring the old
    server. If an isolated MySQL host or credentials changed, check each site's
    connection settings with your host. An existing site's blank password field
-   keeps its saved password; enter the new password if the host requires one.
+   keeps its saved password. Recreate each site's MySQL user with the same
+   password, or enter a new one. New sites reuse the default MySQL password
+   only when their host exactly matches the saved default host. Check every
+   SQLite site before pointing DNS to the new server or letting visitors in.
+
+Your license stays active after the move. Do not re-enter the key. Contact
+support if it shows as inactive.
 
 If a notice reports a salt mismatch or says saved passwords may not work, do
 not dismiss it as resolved. Back up wp-config.php and both servers' Pro config
 files privately. Ask your host or support to identify and restore the correct
 old config and old GRABWP_TENANCY_SALT setting. Remove a new-server salt line
-only if the old server had no such setting. Do not post either key.
+only if the old server had no such setting. If the notice says GrabWP is using
+the saved key, you can follow it. Do not post either key.
+
+You may see these notices:
+
+- "Your saved GrabWP passwords were locked with a key from another server. Copy wp-content/grabwp-tenancy-pro/config.php from the old server into the same place here, then reload this page."
+- "An older config.php exists in wp-content/uploads/grabwp-tenancy-pro and was not used."
 
 If GrabWP says its encryption key cannot be saved, first identify and safely
 restore the correct old config, keeping a private backup of any new-server
@@ -134,8 +148,10 @@ or support to identify the correct database before moving any files. A 503 can
 also have other causes; see /help/site-shows-temporarily-unavailable.
 
 If a WordPress installer appears for an existing SQLite site, stop. Do not run
-the installer. Ask your host or support to identify and restore the correct
-SQLite database and its sidecar files from the backup to the configured location.
+the installer. If the URL was already loaded, an empty database file may have
+been created under the expected name. Ask your host or support to move that
+empty file aside and keep it, then identify and restore the correct SQLite
+database and its sidecar files from the backup to the configured location.
 */}
 
 ## Related
