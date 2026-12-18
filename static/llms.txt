@@ -1,4 +1,5 @@
 # GrabWP docs (docs.grabwp.com)
+Full docs: https://docs.grabwp.com/llms-full.txt
 This is the index for AI agents; released product behaviour wins over docs, and corrections go to the GrabWP team.
 
 ## Before you buy
