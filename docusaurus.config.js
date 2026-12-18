@@ -38,6 +38,23 @@ const config = {
     locales: ['en', 'vi'],
   },
 
+  plugins: [
+    [
+      'docusaurus-plugin-llms',
+      {
+        title: 'GrabWP docs',
+        docsDir: [{path: 'docs', routeBasePath: '/'}],
+        ignoreFiles: ['internal/**', '**/internal/**'],
+        generateLLMsTxt: false,
+        generateLLMsFullTxt: true,
+        generateMarkdownFiles: true,
+        excludeImports: true,
+        removeDuplicateHeadings: true,
+        rewriteImageUrls: true,
+      },
+    ],
+  ],
+
   themes: [
     [
       '@easyops-cn/docusaurus-search-local',
