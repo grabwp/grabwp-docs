@@ -7,7 +7,8 @@
 	"name": "grabwp-docs",
 	"compatibility_date": "2026-06-13",
 	"assets": {
-		"directory": "./build"
+		"directory": "./build",
+		"html_handling": "drop-trailing-slash"
 	},
 	"routes": [
 		{
