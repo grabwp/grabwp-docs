@@ -4,7 +4,7 @@ description: "The folders GrabWP uses for your sites' files, settings and databa
 sidebar_label: "Where site data lives"
 tags: [server, database, plan-base, plan-pro, for-operator]
 last_verified_version: "Base 1.1.15, Pro 1.1.18"
-last_verified_date: "2026-11-08"
+last_verified_date: "2026-12-23"
 ---
 
 **Short answer:** GrabWP keeps everything about your sites in one data folder, by default `wp-content/grabwp-tenancy`. Each site has a subfolder named after its ID. Pro adds a config folder and, for SQLite sites, a database folder. **Tenancy > Status** warns if a folder is missing or in a risky place.
@@ -70,13 +70,9 @@ Do not move the folder while the plugin is active, and take a full backup of the
 - Back up the whole data folder (and the Pro folders) together with your database. A site is not complete without its files.
 - Do not edit `tenants.php` or the config files by hand. Use wp-admin or [WP-CLI](/manage-sites/wp-cli).
 
-{/*
-Draft for the unreleased D93 change. Do not publish until the change ships and
-the released version and instructions have been checked again. When unhiding,
-set the real "since" release version and last_verified_date, and update
-static/llms.txt.
+## Move your site to another server \{#move-to-another-server}
 
-## Move your site to another server
+These instructions apply since GrabWP Tenancy Pro 1.1.21.
 
 Take a complete backup before moving. Keep the old server and its files until
 you have checked the new site. Ask your host for help if you are not comfortable
@@ -101,9 +97,9 @@ working with server files or databases.
    GRABWP_TENANCY_SQLITE_DIR and GRABWP_WORDPRESS_CONTENT_DIR settings for paths
    that need to change on the new server.
 4. Check custom folder paths under Tenancy > Pro Settings > Directories and
-   update paths that point to the old server. If a configured folder is missing,
-   GrabWP warns and falls back to a default folder. A SQLite site may stop if
-   its database cannot be located safely. If domain symlinks are enabled, use
+   update paths that point to the old server. If a configured tenants or Pro data folder is missing,
+   GrabWP warns and uses the default folder. If the configured SQLite folder
+   is missing, GrabWP stops SQLite sites. If domain symlinks are enabled, use
    Sync All Tenant Domain Symlinks under Pro Settings > Symlink. Use Fix All
    Tenant Broken Symlinks there if plugin or theme links are broken.
 5. Ask your host to reset PHP's opcode cache if copied PHP files still appear
@@ -115,9 +111,6 @@ working with server files or databases.
    password, or enter a new one. New sites reuse the default MySQL password
    only when their host exactly matches the saved default host. Check every
    SQLite site before pointing DNS to the new server or letting visitors in.
-
-Your license stays active after the move. Do not re-enter the key. Contact
-support if it shows as inactive.
 
 If a notice reports a salt mismatch or says saved passwords may not work, do
 not dismiss it as resolved. Back up wp-config.php and both servers' Pro config
@@ -142,17 +135,16 @@ remains, ask your host or support for help before continuing.
 If a SQLite site shows "Site temporarily unavailable" and asks the owner to
 check its database files, check the configured SQLite folder and the affected
 site's folder. GrabWP can use the only database file when the expected filename
-is missing. If several candidates exist, it stops the site instead of choosing
-one. Keep a backup of every file, including SQLite sidecars, and ask your host
+is missing. If the expected file is missing and several candidates exist, it stops
+the site instead of choosing one. Keep a backup of every file, including SQLite sidecars, and ask your host
 or support to identify the correct database before moving any files. A 503 can
-also have other causes; see /help/site-shows-temporarily-unavailable.
+also have other causes; see [Site shows temporarily unavailable](/help/site-shows-temporarily-unavailable).
 
 If a WordPress installer appears for an existing SQLite site, stop. Do not run
 the installer. If the URL was already loaded, an empty database file may have
 been created under the expected name. Ask your host or support to move that
 empty file aside and keep it, then identify and restore the correct SQLite
 database and its sidecar files from the backup to the configured location.
-*/}
 
 ## Related
 
