@@ -3,7 +3,7 @@ title: "Where site data lives"
 description: "The folders GrabWP uses for your sites' files, settings and databases, and how to move an older folder."
 sidebar_label: "Where site data lives"
 tags: [server, database, plan-base, plan-pro, for-operator]
-last_verified_version: "Base 1.1.15, Pro 1.1.18"
+last_verified_version: "Base 1.1.19, Pro 1.1.21"
 last_verified_date: "2026-12-23"
 ---
 
@@ -105,7 +105,8 @@ working with server files or databases.
 5. Ask your host to reset PHP's opcode cache if copied PHP files still appear
    to use old settings. Check the main site and each customer site, including
    database connections and saved storage settings, before retiring the old
-   server. If an isolated MySQL host or credentials changed, check each site's
+   server. Also check that your license still shows as active. If an isolated
+   MySQL host or credentials changed, check each site's
    connection settings with your host. An existing site's blank password field
    keeps its saved password. Recreate each site's MySQL user with the same
    password, or enter a new one. New sites reuse the default MySQL password
