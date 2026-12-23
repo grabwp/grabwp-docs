@@ -3,7 +3,7 @@ title: "Signup flow"
 description: "Choose which signup steps customers see, in what order, on how many screens, and with what labels, using signup flow presets."
 sidebar_label: "Signup flow"
 tags: [settings, plan-waas, for-operator]
-last_verified_date: "2026-11-03"
+last_verified_date: "2026-12-23"
 ---
 
 **Short answer:** a signup flow preset decides which steps customers see on your signup page, their order and which steps share a screen. The built-in **Default** preset works out of the box. To change it, copy it into your own preset under **Waas > Settings > Signup Flow**, then name that preset on the signup page.
@@ -40,6 +40,19 @@ Two steps are not cards in the builder; the form adds them when they apply:
 
 - **Verify your email** (`otp`): when **Auth Mode** is **WAAS Auth (Email signup)** and the visitor is signed out.
 - **Create your website** (`free`): when there are no plans and the account step is not shown.
+
+## Steps that skip themselves \{#automatic-skips}
+
+Since WaaS 1.1.30, the form leaves out a built-in step when the customer has nothing to choose. You do not need to hide these steps yourself.
+
+| Step | Left out when |
+|---|---|
+| **Choose a plan** | You have one active plan and the chosen template allows it. |
+| **Billing Cycle** | That one plan has only a monthly or only a yearly price, and there are no optional services. |
+| **Optional Services** | No plan offers a service. |
+| **Payment Method** | Only one payment method is available. |
+
+The value is still sent with the order. If you have only one active template, the form also selects it, so the customer does not have to pick it first. A step you customized with your own template or code always shows. When you add a second plan, service or payment method, the step comes back.
 
 ## Load a preset
 
