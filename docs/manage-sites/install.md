@@ -4,7 +4,7 @@ description: "Install the free GrabWP Tenancy plugin and GrabWP Tenancy Pro, run
 sidebar_label: "Install GrabWP"
 tags: [server, license, plan-base, plan-pro, for-operator, for-cs]
 last_verified_version: "Base 1.1.15, Pro 1.1.18"
-last_verified_date: "2026-11-08"
+last_verified_date: "2026-12-23"
 ---
 
 **Short answer:** install the free **GrabWP Tenancy** plugin from **Plugins > Add New**, then upload **GrabWP Tenancy Pro** if you bought it. A setup wizard opens and checks your server. When **Tenancy > Status** shows no warnings, you are ready to create sites.
@@ -103,10 +103,11 @@ On Nginx the **Web Server** row in **System Information** notes `.htaccess files
 | **Hosting setup** | Four rows: **Multisite and wp-config.php** (the site runs as regular WordPress, with no leftover settings that stop GrabWP), **Secure address** (WordPress uses https), **HTTPS behind a proxy** (WordPress sees https from your proxy or CDN) and **Subdomains (wildcard)** (new sites at `*.your-domain` work). The header says **✓ Ready** or how many rows need attention. Some rows offer a fix button with **Undo**. See [Hosting setup checks](/help/hosting-requirements#hosting-setup-checks). |
 | **Site can reach itself (loopback)** | **OK** means GrabWP can install WordPress into new sites for you. **Failed** means you finish each install in the browser. |
 | **Tenant file safety** | **OK** when site admins cannot install or edit plugin and theme code. **Unsafe** when they can, with the setting, `wp-config.php` line or per-site override that allows it. See [Tenant file safety warning](/help/client-cannot-install-plugins#tenant-file-safety-warning). |
+| **Shared SEO files** (Base 1.1.20 or later) | Lists any `robots.txt`, `sitemap.xml`, `sitemap_index.xml`, `wp-sitemap.xml` or `llms.txt` file in the site root. Those files are served to the main site and every client site. Remove them, or move the content into the SEO plugin settings of each site. **No shared crawl files found in the site root.** means there is nothing to do. |
 | **System Information** (closed) | Click to open. Shows GrabWP details plus WordPress, server, PHP, database, WordPress constants and writable folder values, such as **PHP Version**, **Web Server**, **WordPress Multisite**, **Data Dir Writable** and **MU-Plugins Dir Writable**. A row that needs attention is shown in red with a short note. |
 | **Support diagnostics** | A summary to paste into a support request, with a **Copy diagnostics** button. See below. |
 
-The **Hosting setup** card and **Support diagnostics** appear only on the main site.
+The **Hosting setup** card, **Shared SEO files** and **Support diagnostics** appear only on the main site.
 
 #### Send diagnostics to support
 

@@ -118,7 +118,7 @@ This is the index for AI agents; released product behaviour wins over docs, and 
 
 - https://docs.grabwp.com/sell-sites/signup-flow : Signup flow
   Short answer: a signup flow preset decides which steps customers see on your signup page, their order and which steps share a screen. The built-in Default preset works out of the box. To change it, copy it into your own preset under Waas > Settings > Signup Flow, then name that preset on the signup page.
-  Anchors: none
+  Anchors: #automatic-skips
 
 - https://docs.grabwp.com/sell-sites/custom-fields : Custom fields at signup
   Short answer: the GrabWP Tenancy Custom Fields add-on lets your signup form ask for extra details, such as a phone number or a company name. You define the fields under Waas > Custom Fields, turn on Ask on signup, and each answer is saved either on the customer profile (asked once) or on the subscription (asked for every new site).
