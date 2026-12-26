@@ -3,11 +3,11 @@ title: "Hosting requirements"
 description: "WordPress and PHP minimums, writable directories, PHP extensions, server cron and email setup for GrabWP."
 sidebar_label: "Hosting requirements"
 tags: [server, database, plan-base, plan-pro, plan-waas, for-operator, for-cs]
-last_verified_version: "Base 1.1.15, Pro 1.1.18, WaaS 1.1.25"
-last_verified_date: "2026-11-03"
+last_verified_version: "Base 1.1.15, Pro 1.1.23, WaaS 1.1.25"
+last_verified_date: "2026-12-26"
 ---
 
-**Short answer:** GrabWP needs WordPress 5.0 or newer (WordPress 6.2 or newer for GrabWP Restore), PHP 7.4 or newer, and a standard single-site WordPress install (not WordPress Multisite). You also need write access to `wp-config.php`, `wp-content/mu-plugins`, and `wp-content/grabwp-tenancy`, plus a server cron job and transactional email for WaaS.
+**Short answer:** GrabWP Tenancy (Free) needs WordPress 5.0 or newer, GrabWP Tenancy Pro 1.1.22 or newer needs WordPress 5.9 or newer (so any site running Pro or WaaS needs WordPress 5.9 or newer), and GrabWP Restore needs WordPress 6.2 or newer. All plugins need PHP 7.4 or newer and a standard single-site WordPress install (not WordPress Multisite), plus write access to `wp-config.php`, `wp-content/mu-plugins`, and `wp-content/grabwp-tenancy`, a server cron job, and transactional email for WaaS.
 **Needs:** Free
 
 ## What it is
@@ -16,7 +16,7 @@ GrabWP runs inside a standard single-site WordPress installation and uses server
 
 | Requirement | Minimum or needed setting | What uses it |
 |---|---|---|
-| WordPress version | 5.0 or newer (tested up to 7.1); 6.2 or newer for **GrabWP Restore** | Base, Pro, WaaS, and all add-ons |
+| WordPress version | 5.0 or newer for **GrabWP Tenancy** (Free); 5.9 or newer for **GrabWP Tenancy Pro** 1.1.22+ (and any site running WaaS, which requires Pro); 6.2 or newer for **GrabWP Restore** (tested up to 7.1) | Base, Pro, WaaS, and add-ons |
 | PHP version | 7.4 or newer | All GrabWP plugins |
 | WordPress Multisite | Off (`No` on **Tenancy > Status**) | GrabWP is not designed for WordPress Multisite |
 | Writable paths | `wp-config.php`, `wp-content/mu-plugins/`, `wp-content/grabwp-tenancy/` (and `wp-content/grabwp-tenancy-pro/`, `wp-content/grabwp-tenancy-sqlite/` for Pro) | Early loader block, `mu-grabwp-tenancy.php`, `tenants.php`, `settings.php`, and site folders |
@@ -98,7 +98,8 @@ GrabWP also refuses to fix a real WordPress Multisite network that has more than
 
 - Automatic creation of a new MySQL database per site from a master MySQL account is not supported; today **Isolated SQLite Database** provisions automatically when `pdo_sqlite` is loaded, and **Isolated MySQL Database** uses database credentials entered per site.
 - The **Hosting setup** card, **Remove these settings** and **Undo settings removal** need Base 1.1.15 or later.
-- Verified against Base 1.1.15, Pro 1.1.18, and WaaS 1.1.25.
+- **WordPress version by plugin:** **GrabWP Tenancy** (Base), **WaaS** and **Partner** plugin headers still list WordPress 5.0+, while **GrabWP Tenancy Pro** 1.1.22 and newer requires WordPress 5.9+ and **GrabWP Restore** requires WordPress 6.2+. Because WaaS requires Pro, a site running Pro 1.1.22+ or WaaS needs WordPress 5.9 or newer.
+- Verified against Base 1.1.15, Pro 1.1.23, and WaaS 1.1.25.
 
 ## Related
 

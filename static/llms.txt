@@ -71,7 +71,7 @@ This is the index for AI agents; released product behaviour wins over docs, and 
   Anchors: none
 
 - https://docs.grabwp.com/manage-sites/licence : Pro license
-  Short answer: paste your GRABWPPRO- key on Tenancy > License and click Activate License. While Pro is active without a valid license, you cannot create or edit sites and Pro updates are not offered.
+  Short answer: paste your GRABWPPRO- license key or your WPBay purchase code on Tenancy > License and click Activate License (since Pro 1.1.23). While Pro is active without a valid license, you cannot create or edit sites and Pro updates are not offered.
   Anchors: none
 
 - https://docs.grabwp.com/manage-sites/free-settings : Free settings
@@ -195,7 +195,7 @@ This is the index for AI agents; released product behaviour wins over docs, and 
   Anchors: none
 
 - https://docs.grabwp.com/help/pro-license-messages : Pro license messages
-  Short answer: GrabWP Tenancy Pro license keys always start with GRABWPPRO- and are managed under Tenancy > License. If activation fails, check the key format, make sure your server can reach the license API over HTTPS, or manage existing activations in the Customer Portal.
+  Short answer: GrabWP Tenancy Pro accepts either a GRABWPPRO- license key (bought from GrabWP) or a WPBay purchase code (since Pro 1.1.23) under Tenancy > License. If activation, checking or revoking fails, check the key format, make sure you are on the main site and your server can reach the license service over HTTPS, or check your existing activations.
   Anchors: none
 
 - https://docs.grabwp.com/help/signup-problems : Signup stops or shows an error
@@ -219,7 +219,7 @@ This is the index for AI agents; released product behaviour wins over docs, and 
   Anchors: none
 
 - https://docs.grabwp.com/help/hosting-requirements : Hosting requirements
-  Short answer: GrabWP needs WordPress 5.0 or newer (WordPress 6.2 or newer for GrabWP Restore), PHP 7.4 or newer, and a standard single-site WordPress install (not WordPress Multisite). You also need write access to wp-config.php, wp-content/mu-plugins, and wp-content/grabwp-tenancy, plus a server cron job and transactional email for WaaS.
+  Short answer: GrabWP Tenancy (Free) needs WordPress 5.0 or newer, GrabWP Tenancy Pro 1.1.22 or newer needs WordPress 5.9 or newer (so any site running Pro or WaaS needs WordPress 5.9 or newer), and GrabWP Restore needs WordPress 6.2 or newer. All plugins need PHP 7.4 or newer and a standard single-site WordPress install (not WordPress Multisite), plus write access to wp-config.php, wp-content/mu-plugins, and wp-content/grabwp-tenancy, a server cron job, and transactional email for WaaS.
   Anchors: none
 
 - https://docs.grabwp.com/help/web-server-guide : Apache, LiteSpeed and Nginx

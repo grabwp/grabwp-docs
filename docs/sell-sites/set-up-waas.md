@@ -3,7 +3,7 @@ title: "Set up WaaS"
 description: "What you need, how to install the three plugins, and how the setup wizard takes you from an empty site to a working signup page."
 sidebar_label: "Set up WaaS"
 tags: [settings, plan-waas, plan-pro, for-operator]
-last_verified_date: "2026-11-03"
+last_verified_date: "2026-12-26"
 ---
 
 **Short answer:** install GrabWP Tenancy, then Pro, then WaaS, and follow the setup wizard. The wizard sets the web address of customer sites, activates your Pro license, picks defaults for new sites, creates your starter template and Free plan, and opens your signup page. Paid plans and payments come after.
@@ -14,8 +14,8 @@ last_verified_date: "2026-11-03"
 
 **Required**
 
-- A WordPress site (5.0 or newer, PHP 7.4 or newer) where you can install plugins and reach the files (FTP, SSH or the hosting file manager). Check versions in **Tools > Site Health > Info > Server**.
-- A Pro license key. Activating it also lets you download the payment add-ons.
+- A WordPress site (5.9 or newer with GrabWP Tenancy Pro 1.1.22+, PHP 7.4 or newer) where you can install plugins and reach the files (FTP, SSH or the hosting file manager). WaaS itself lists WordPress 5.0, but WaaS requires Pro, so running Pro 1.1.22+ and WaaS needs WordPress 5.9 or newer. Check versions in **Tools > Site Health > Info > Server**.
+- A Pro license key (`GRABWPPRO-`) or WPBay purchase code. Activating it on the main site also lets you download the payment add-ons.
 - HTTPS on your main site. Payment providers need it.
 
 **If customer sites get subdomains** (for example `shop.yoursaas.com`)
