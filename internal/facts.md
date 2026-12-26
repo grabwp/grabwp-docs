@@ -3,6 +3,7 @@
 Prod snapshot: HEAD 07301048 (release commit 2026-10-26). Paths are relative to /tmp/o56-prod.
 O69 update (2026-11-03): re-verified against `~/grabwp-prod` branch `prod` HEAD 15a4090a ("chore: publish O68 release metadata"), release batch Base 1.1.15, Pro 1.1.18, WaaS 1.1.25, Partner 1.4.2, Custom Fields 1.0.0. Release notes: `~/project-hub/grabwp/releases/<plugin>/v<version>.md`. New and changed facts are in section 10; superseded lines below are marked [O69].
 O72 update (2026-11-08): verified against `~/grabwp` branch `origin/main` (post-O69 changes for next release: Base tenant Name and Tags, Base per-install integrity watchdog snapshots, Pro SQLite directory removal on tenant delete, WaaS renewal invoice pay link checkout refresh). New and changed facts are in section 11; updated lines below are marked [O72].
+G50 update (2026-12-26): verified against `~/emmy-space/g50/r1123/wt/grabwp-tenancy-pro` (Pro 1.1.22/1.1.23 changes; note plugin header still reads `1.1.22` in this worktree) and `~/emmy-space/g50/r1123/wt/release-server/wpbay-license.php`. New and changed facts are in section 12; superseded lines below are marked [G50].
 Legend: [OK] r1 was right. [FIXED] r1 was wrong, corrected here. [DROPPED] r1 claim not found in code. [ADDED] missing in r1. UNVERIFIED = could not confirm in code.
 Note: the code strings below are quoted exactly. One status-checker string has an em dash in code; it is shown here with a hyphen.
 
@@ -15,7 +16,7 @@ Versions all [OK] (readme.txt:7 "Stable tag", and the `Version:` header of each 
 | Plugin | Version | Hard dependency (`Requires Plugins`) | Source |
 |---|---|---|---|
 | grabwp-tenancy (Base) | 1.1.15 [O69, was 1.1.14] | none | grabwp-tenancy/grabwp-tenancy.php:6 |
-| grabwp-tenancy-pro | 1.1.18 [O69, was 1.1.17] | grabwp-tenancy | grabwp-tenancy-pro/grabwp-tenancy-pro.php:6,17 |
+| grabwp-tenancy-pro | 1.1.18 [O69, was 1.1.17] [G50: 1.1.22 header / 1.1.23 WPBay license changes] | grabwp-tenancy | grabwp-tenancy-pro/grabwp-tenancy-pro.php:6,17 |
 | grabwp-tenancy-waas | 1.1.25 [O69, was 1.1.24] | grabwp-tenancy, grabwp-tenancy-pro | grabwp-tenancy-waas/grabwp-tenancy-waas.php:6,16 |
 | grabwp-tenancy-stripe | 1.1.7 | grabwp-tenancy-waas | grabwp-tenancy-stripe/grabwp-tenancy-stripe.php:8,9 |
 | grabwp-tenancy-sepay | 1.1.5 | grabwp-tenancy-waas | grabwp-tenancy-sepay/grabwp-tenancy-sepay.php:8,9 |
@@ -26,7 +27,7 @@ Versions all [OK] (readme.txt:7 "Stable tag", and the `Version:` header of each 
 | grabwp-restore | 1.0.5 | none declared | grabwp-restore/grabwp-restore.php:5 |
 | grabwp-templates-shop | 1.0.3 | none declared (needs WooCommerce, see 2) | grabwp-templates-shop/grabwp-templates-shop.php:6 |
 
-Requirements [ADDED]: Base, Pro, WaaS, Partner: WordPress 5.0+ and PHP 7.4+ (grabwp-tenancy/grabwp-tenancy.php:13,15). Restore: WordPress 6.2+, PHP 7.4+ (grabwp-restore/grabwp-restore.php:11,12). Templates Shop: WordPress 6.0+, PHP 7.4+ (grabwp-templates-shop/grabwp-templates-shop.php:13,15). Tested up to 7.1 (grabwp-tenancy/readme.txt:5).
+Requirements [ADDED] [G50]: Base, WaaS, Partner headers: WordPress 5.0+ and PHP 7.4+ (grabwp-tenancy/grabwp-tenancy.php:13,15). Pro 1.1.22+: WordPress 5.9+ and PHP 7.4+ (grabwp-tenancy-pro/grabwp-tenancy-pro.php:13,15; readme.txt:4). Because WaaS requires Pro, a site running Pro 1.1.22+ or WaaS needs WordPress 5.9+. Restore: WordPress 6.2+, PHP 7.4+ (grabwp-restore/grabwp-restore.php:11,12). Templates Shop: WordPress 6.0+, PHP 7.4+ (grabwp-templates-shop/grabwp-templates-shop.php:13,15). Tested up to 7.1 (grabwp-tenancy/readme.txt:5; grabwp-tenancy-pro/readme.txt:5).
 Add-on versions that WaaS expects: the Add-ons tab shows "Requires WaaS Update" / "Requires WaaS %s" (grabwp-tenancy-waas/admin/views/addons.php:56,143). Discounts shows "GrabWP Tenancy Discounts needs GrabWP Tenancy WaaS %s or newer. Discounts are off until WaaS is updated." (grabwp-tenancy-discounts/grabwp-tenancy-discounts.php:112).
 
 Role in plain words:
@@ -177,8 +178,8 @@ Constants `applied`, `paused`, `not_started`, `ended`, `sold_out`. The UI labels
 ### Warm pool entry state (grabwp-tenancy-partner/includes/class-gtp-pool.php:155,165)
 `cloning`, `ready`; anything else is counted `failed`. A `cloning` entry older than 30 minutes is treated as stale (`STALE_MIN`, :33,254). [OK]
 
-### Pro license
-Local status `active` or `inactive` (class-grabwp-tenancy-pro-license.php:128,255). The license server can report `granted`, `revoked`, `disabled`, `expired` (:48). [FIXED; r1 listed "active/inactive/revoked/expired" as one list]. Key format `GRABWPPRO-` followed by letters, digits, dashes (:53).
+### Pro license [G50]
+Local status `active`, `inactive`, or `invalid` (class-grabwp-tenancy-pro-license.php:273,294,327). Polar can report `granted`, `revoked`, `disabled`, `expired` (:48); WPBay proxy reports `granted`, `revoked`, `expired` (release-server/wpbay-license.php:375-412). Key formats: `GRABWPPRO-` followed by letters, digits, hyphens (:53), or WPBay purchase code (12 to 100 alphanumeric chars, groups joined by hyphens, at least one hyphen, not starting with `GRABWPPRO-`, :59). See section 12.
 
 ### Step lists
 - Base clone, 6 steps (grabwp-tenancy/includes/backup/class-grabwp-tenancy-clone.php:35,119-124): 1 validate, 2 export database, 3 import database, 4 fix URLs, 5 copy uploads, 6 clean up. [OK]
@@ -212,7 +213,7 @@ Line numbers corrected where r1 was off.
 | `Could not read tenants.php, so nothing was changed. Check the file and its permissions.` | grabwp-tenancy/includes/class-grabwp-tenancy-tenant-crud.php:257 | tenants.php unreadable. [ADDED] |
 | Status checker titles: `Multiple tenants.php files detected`, `Multiple global config.php files detected`, `Data directory inside uploads/`, `Pro config directory inside uploads/`, `SQLite directory inside uploads/`, `Directory paths hardcoded in wp-config.php`, `Multiple tenant-aliases.php files detected` | grabwp-tenancy/includes/class-grabwp-tenancy-status-checker.php:182,209,220,230,241,261,277 | Warnings only. Messages at the next line of each. [ADDED] |
 | `Please enter a license key.` | grabwp-tenancy-pro/includes/licensing/class-grabwp-tenancy-pro-license.php:98 | Empty key. [OK] |
-| `This does not look like a GrabWP Pro license key. It should start with GRABWPPRO-.` | license.php:102 | Wrong format. [OK] |
+| `This does not look like a GrabWP Pro license key. It should start with GRABWPPRO-.` | license.php:102 | [G50: REMOVED in Pro 1.1.23; replaced by `This does not look like a valid license key. Enter a GRABWPPRO- key or a WPBay purchase code.`] |
 | `Organization ID not configured.` | license.php:106 | r1 cause is a guess; UNVERIFIED. |
 | `Invalid response from license server.` | license.php:171 | License server reply not understood. [OK] |
 | `Activation mismatch; refusing to clear license.` | license.php:565 | [OK] |
@@ -346,7 +347,7 @@ Why it matters: Base turns WP-Cron off by default (`disable_wp_cron` true), so t
 | Per-tenant Settings and Overrides | no | yes | yes | admin-pages.php:54,64 |
 | S3 storage, backup offload, auto backup | no | yes | yes | pro-settings-backup-offload.php |
 | CDN, domain symlink | no | yes | yes | static-cdn.php; domain-symlink.php |
-| Pro license (key GRABWPPRO-...) | n/a | yes | needs Pro | license.php:53 |
+| Pro license (`GRABWPPRO-...` or WPBay purchase code [G50]) | n/a | yes | needs Pro | license.php:53,59 |
 | Signup, plans, benefits, services, dashboard, subscriptions, domains, emails, activity log, REST API, blocks and shortcodes | no | no | yes | waas admin.php:61-70 |
 | Built-in free trial, grace period, suspended page | no | no | yes | builtin-trial.php:22; tenant-status.php |
 | Polar, WooCommerce billing | no | no | yes (built in) | billing/ |
@@ -489,3 +490,60 @@ Verified in `~/grabwp-prod` prod HEAD 15a4090a. Docs pages updated in branch `do
   - `own_snapshot_path( $basename )` (`:61-68`) keys each snapshot filename by a 12-character MD5 hash of `realpath( ABSPATH )` (`$basename . '.' . $key . '.snap.php'`).
   - `claim_legacy( $snap_dir, $files )` (`:78-117`) migrates pre-existing basename-only snapshots (`$basename . '.snap.php'`) all-or-nothing only when every legacy snapshot matches this install's current live files (`live_matches_snapshot()`, `:128-146`).
   - Two WordPress installs sharing one GrabWP data folder never repair protected files from each other's snapshots.
+
+---
+
+## 12. Pro 1.1.22 and 1.1.23 (G50, verified 2026-12-26)
+
+Verified against `~/emmy-space/g50/r1123/wt/grabwp-tenancy-pro` and `~/emmy-space/g50/r1123/wt/release-server/wpbay-license.php`.
+
+### Pro 1.1.22
+- **WordPress 5.9 minimum:** `Requires at least: 5.9` (`grabwp-tenancy-pro/grabwp-tenancy-pro.php:13`, `grabwp-tenancy-pro/readme.txt:4,52`). Base, WaaS and Partner headers still list 5.0; Restore stays 6.2. Because WaaS requires Pro, any site running Pro 1.1.22+ (or WaaS) needs WordPress 5.9 or newer. Do not claim Base requires 5.9.
+- **Update notice link:** `license_update_notice()` renders `GrabWP Tenancy Pro %s is available. %s to enable updates.` with `Renew your license` (when activated but invalid) or `Activate your license` (when not activated) linking to `admin_url( 'admin.php?page=grabwp-tenancy-license' )` (`includes/licensing/class-grabwp-tenancy-pro-update-checker.php:123-129`; `readme.txt:53`).
+- **License screen purchase link removed** (`readme.txt:54`).
+
+### Pro 1.1.23: WPBay purchase codes
+- **Accepted formats** (`includes/licensing/class-grabwp-tenancy-pro-license.php:53-59`, `admin/js/license.js:23`):
+  - Polar: `/^GRABWPPRO-[A-Za-z0-9-]+$/`
+  - WPBay: `/^(?!GRABWPPRO-)(?=.{12,100}\z)[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+\z/i`
+- **UI copy** (`admin/views/partials/license-activate-card.php:25-53`):
+  - Polar help: `If you bought directly from GrabWP, use your GRABWPPRO- key from the Customer Portal (use your purchase email).` (links to `https://polar.sh/grabwp/portal`).
+  - WPBay help: `If you bought on WPBay, use the purchase code from My Downloads on WPBay.`
+  - Field label: `License key or WPBay purchase code`.
+  - Placeholder: `GRABWPPRO-... or WPBay purchase code`.
+  - Consent: `By clicking Activate License, you agree to send this site's URL, your license key or purchase code, and (for WPBay purchase codes) the site admin email to GrabWP / Polar / WPBay for activation.`
+- **Display** (`admin/views/license-screen.php:23-26`, `admin/views/setup-steps/license.php:31-35`, `admin/js/license.js:228-231`):
+  - WPBay masked key is shown without a `GRABWPPRO-` prefix (format `****-` + last 6 chars from `wpbay-license.php:340`). Polar keeps `GRABWPPRO-` prefix.
+  - `wpbay-license.php` returns `expires_at: null` (renders as `No Expiry`) and does not return customer name/email.
+- **Routing and outbound payload:**
+  - `GRABWPPRO-` keys continue calling `https://api.polar.sh/v1/customer-portal/license-keys/{activate|validate|deactivate}` (`grabwp-tenancy-pro.php:84`).
+  - WPBay codes always go server-side (never browser fetch, `admin/js/license.js:132,175,244`) to `GRABWP_TENANCY_PRO_WPBAY_API_URL` = `https://releases.grabwp.com/wpbay-license.php` (`grabwp-tenancy-pro.php:88`), which forwards to `https://wpbay.com/api/purchase/v1/{register|registered|revoke}` (`wpbay-license.php:23,307-311`).
+  - `wpbay_post()` sends `op`, `key`, `site_url`, and (on `activate` only) `admin_email` from `get_option( 'admin_email', '' )` (`class-grabwp-tenancy-pro-license.php:717-725`).
+- **Main-site enforcement:** WPBay `activate`, `validate_full`, `deactivate`, and `wpbay_post` refuse tenant requests (`defined( 'GRABWP_TENANCY_IS_TENANT' ) && GRABWP_TENANCY_IS_TENANT`, `class-grabwp-tenancy-pro-license.php:74-76,125-127,361-363,435-437,713-715`). On a tenant request, `check_valid()` returns `'invalid' !== $stored_status` without calling the proxy (:219-222).
+- **Site URL persistence & grace:**
+  - `activate_wpbay()` saves `home_url()` into `license.site_url` (`class-grabwp-tenancy-pro-license.php:654,681`; `class-grabwp-tenancy-pro-config-saver.php:77-88`). Subsequent `validate` and `deactivate` calls send the saved `site_url` (`wpbay_site_url()`, `:697-702`), so URL changes do not break a WPBay license.
+  - Known limit (WPBay only): on a full staging copy of a site, clicking **Revoke license** sends the saved production `site_url` and revokes production. Re-activating on production fixes it.
+  - On `check_valid()`, WPBay keeps the license active (`return true`) on `WP_Error`, non-200 HTTP, malformed JSON, or status not in `ALLOWED_STATUSES` (`class-grabwp-tenancy-pro-license.php:248-265`).
+  - On `deactivate()`, WPBay only clears local state on HTTP 200 with `ok: true`; otherwise it returns `WP_Error` and leaves the local license saved (`:365-386`).
+- **Error strings (removed and new):**
+  - Removed: `This does not look like a GrabWP Pro license key. It should start with GRABWPPRO-.`
+  - New (`class-grabwp-tenancy-pro-license.php`):
+    - `This does not look like a valid license key. Enter a GRABWPPRO- key or a WPBay purchase code.` (:120)
+    - `WPBay licenses must be activated from the main site.` (:126)
+    - `WPBay licenses must be deactivated from the main site.` (:362)
+    - `WPBay licenses must be validated from the main site.` (:436)
+    - `WPBay license operations must be run from the main site.` (:714)
+    - `Validation failed (HTTP %d).` (:464)
+    - `Deactivation failed (HTTP %d).` (:381,419)
+    - `No active license to validate.` (:431)
+    - `Unexpected license status from server.` (:561)
+  - New (`release-server/wpbay-license.php`):
+    - `License server is temporarily unavailable. Please try again.` (:27)
+    - `A valid admin_email is required for activation.` (:286,291)
+    - `License service is not configured.` (:302)
+    - `Invalid WPBay purchase code. Please check the code and try again.` (:351,352)
+    - `This WPBay purchase code is not valid for GrabWP Tenancy Pro.` (:353,354)
+    - `This WPBay order is not available (it may have been refunded or cancelled).` (:355)
+    - `Your WPBay subscription is inactive. Please renew it before activating.` (:356)
+    - `This purchase code is already active on another site. Please revoke it on the other site first.` (:357)
+- **Public docs guardrail:** Do not state WPBay prices, plan terms, availability dates, or that GrabWP Pro is already on sale on WPBay.

@@ -3,8 +3,8 @@ title: "Install GrabWP (Free and Pro)"
 description: "Install the free GrabWP Tenancy plugin and GrabWP Tenancy Pro, run the setup wizard and check the Status page."
 sidebar_label: "Install GrabWP"
 tags: [server, license, plan-base, plan-pro, for-operator, for-cs]
-last_verified_version: "Base 1.1.15, Pro 1.1.18"
-last_verified_date: "2026-11-08"
+last_verified_version: "Base 1.1.15, Pro 1.1.23"
+last_verified_date: "2026-12-26"
 ---
 
 **Short answer:** install the free **GrabWP Tenancy** plugin from **Plugins > Add New**, then upload **GrabWP Tenancy Pro** if you bought it. A setup wizard opens and checks your server. When **Tenancy > Status** shows no warnings, you are ready to create sites.
@@ -13,7 +13,7 @@ last_verified_date: "2026-11-08"
 
 ## Before you start
 
-- WordPress 5.0 or later (tested up to 7.1).
+- WordPress 5.0 or later for the free plugin; WordPress 5.9 or later for **GrabWP Tenancy Pro** 1.1.22 and newer (tested up to 7.1).
 - PHP 7.4 or later.
 - An administrator account on the main site (the `manage_options` capability).
 - A normal WordPress install. GrabWP is not built for WordPress Multisite and you do not need to turn Multisite on.
@@ -34,10 +34,10 @@ You can also download the ZIP from [wordpress.org/plugins/grabwp-tenancy](https:
 
 Pro does not run without the free plugin, so install that first.
 
-1. After purchase you get an email with a **Customer Portal** link. Open it and download the Pro ZIP. If the email is missing, search your mail (and spam) for "Polar" or "GrabWP".
+1. If you bought directly from GrabWP, you get an email with a **Customer Portal** link; open it and download the Pro ZIP (if the email is missing, search your mail and spam for "Polar" or "GrabWP"). If you bought on WPBay, download the Pro ZIP from **My Downloads** on WPBay.
 2. Go to **Plugins > Add New > Upload Plugin**.
 3. Upload the ZIP, click **Install Now**, then **Activate Plugin**.
-4. Activate your license key on **Tenancy > License**. See [Pro license](/manage-sites/licence).
+4. Activate your license key or WPBay purchase code on **Tenancy > License** on the main site. See [Pro license](/manage-sites/licence).
 
 Until the license is active, Pro blocks creating and editing sites with the message `Please activate your GrabWP Tenancy Pro license before managing tenants.`
 
@@ -49,7 +49,7 @@ When you activate a GrabWP plugin on its own from wp-admin, the **GrabWP setup**
 |---|---|
 | **Welcome** | Explains what GrabWP does and runs a **Server check**. Click **Fix automatically** if something is missing, then **Check again**. |
 | **Routing** | Choose how visitors reach your sites: by **Path** (no DNS needed) or by **Domain** (a subdomain or the site's own domain, marked **Recommended**). Using both is set later in **Tenancy > Settings > Routing**. If `tenants.php` is missing, saving this step creates it. If the file cannot be written, the step names the real cause. See [Domains and DNS](/manage-sites/domains-and-dns). |
-| **License** (Pro) | Paste your Pro key. No key yet? Skip it and activate later on **Tenancy > License**. |
+| **License** (Pro) | Paste your `GRABWPPRO-` license key or WPBay purchase code. No key yet? Skip it and activate later on **Tenancy > License**. |
 | **Site defaults** (Pro) | **Choose each setting** (selected and marked **Recommended**) lets you pick the database, plugins and themes, and uploads of new sites. For plugins and themes you choose **Shared from the main site**, **Own themes**, **Own plugins** or **Own plugins and themes**. **Own plugins and themes** and **Own uploads folder** are preselected on a fresh install and marked **Recommended**. **Use the simple setup** is still there if you want one short screen. |
 | **First site** | Creates your first site, with WordPress already installed. When the main site has a domain name, the **Custom domain** field suggests a subdomain made from the site title (for example `my-first-site.example.com`). It follows the title until you type your own domain. |
 | **Done** | Shows the new site and its login details, then **Manage sites**: **Open site admin (1-click)**, **Visit site** and **All sites**. |

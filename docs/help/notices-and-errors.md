@@ -3,8 +3,8 @@ title: "Notices and error messages"
 description: "Lookup table of exact admin notices, status warnings and error messages across GrabWP plugins, with their cause and troubleshooting guide."
 sidebar_label: "Notices and errors"
 tags: [reference, troubleshooting, plan-base, plan-pro, plan-waas, addon, for-operator, for-cs]
-last_verified_version: "Base 1.1.15, Pro 1.1.18, WaaS 1.1.25, Custom Fields 1.0.0, Stripe 1.1.7, SePay 1.1.5, Discounts 1.0.0, Restore 1.0.5"
-last_verified_date: "2026-11-08"
+last_verified_version: "Base 1.1.15, Pro 1.1.23, WaaS 1.1.25, Custom Fields 1.0.0, Stripe 1.1.7, SePay 1.1.5, Discounts 1.0.0, Restore 1.0.5"
+last_verified_date: "2026-12-26"
 ---
 
 **Short answer:** this page lists the exact notice and error texts shown by GrabWP in wp-admin, on the **Status** screen, and during signup or login. Match the text you see to find its cause and the troubleshooting guide that fixes it.
@@ -57,7 +57,16 @@ last_verified_date: "2026-11-08"
 | Exact message in UI | Where it appears | Cause in code | Troubleshooting guide |
 |---|---|---|---|
 | `Please enter a license key.` | **Tenancy > License** | The license activation form was submitted with an empty key. | [Pro license messages](/help/pro-license-messages) |
-| `This does not look like a GrabWP Pro license key. It should start with GRABWPPRO-.` | **Tenancy > License** | The entered key does not match the `GRABWPPRO-` prefix and character format. | [Pro license messages](/help/pro-license-messages) |
+| `This does not look like a valid license key. Enter a GRABWPPRO- key or a WPBay purchase code.` | **Tenancy > License** | The entered text is neither a `GRABWPPRO-` key nor a WPBay purchase code (since Pro 1.1.23; replaces the old `GRABWPPRO-`-only message). | [Pro license messages](/help/pro-license-messages) |
+| `WPBay licenses must be activated from the main site.` / `WPBay licenses must be validated from the main site.` / `WPBay licenses must be deactivated from the main site.` / `WPBay license operations must be run from the main site.` | **Tenancy > License** | A WPBay license action was run from a client site instead of the main site. | [Pro license messages](/help/pro-license-messages) |
+| `Invalid WPBay purchase code. Please check the code and try again.` | **Tenancy > License** | WPBay did not recognize the purchase code. | [Pro license messages](/help/pro-license-messages) |
+| `This WPBay purchase code is not valid for GrabWP Tenancy Pro.` | **Tenancy > License** | The WPBay purchase code is for a different product. | [Pro license messages](/help/pro-license-messages) |
+| `This WPBay order is not available (it may have been refunded or cancelled).` | **Tenancy > License** | The WPBay order was refunded or cancelled. | [Pro license messages](/help/pro-license-messages) |
+| `Your WPBay subscription is inactive. Please renew it before activating.` | **Tenancy > License** | The WPBay subscription tied to the code is inactive. | [Pro license messages](/help/pro-license-messages) |
+| `This purchase code is already active on another site. Please revoke it on the other site first.` | **Tenancy > License** | The WPBay purchase code is already active on another site. | [Pro license messages](/help/pro-license-messages) |
+| `License server is temporarily unavailable. Please try again.` | **Tenancy > License** | `releases.grabwp.com` or WPBay could not be reached or returned a temporary error. | [Pro license messages](/help/pro-license-messages) |
+| `A valid admin_email is required for activation.` | **Tenancy > License** | The main site's administration email is empty or invalid when activating a WPBay purchase code. | [Pro license messages](/help/pro-license-messages) |
+| `GrabWP Tenancy Pro %s is available. Renew your license to enable updates.` | Admin notice | A Pro update is available while the activated license is invalid or expired. Since Pro 1.1.22, **Renew your license** opens **Tenancy > License** in wp-admin. | [Pro license](/manage-sites/licence) |
 | `Organization ID not configured.` | **Tenancy > License** | Returned during license check when the organization ID constant is empty. | [Pro license messages](/help/pro-license-messages) |
 | `Invalid response from license server.` | **Tenancy > License** | The reply from the license server could not be parsed as valid JSON. | [Pro license messages](/help/pro-license-messages) |
 | `Activation mismatch; refusing to clear license.` | **Tenancy > License** | The activation ID passed to clear the license does not match the stored activation ID. | [Pro license messages](/help/pro-license-messages) |

@@ -3,7 +3,7 @@ title: "Before you buy"
 description: "What GrabWP does, which plugin you need, whether it runs on your hosting, and the trial, licence and support terms."
 sidebar_label: "Before you buy"
 tags: [plan-base, plan-pro, plan-waas, license, server, for-customer, for-cs]
-last_verified_date: "2026-11-03"
+last_verified_date: "2026-12-26"
 ---
 
 **Short answer:** GrabWP runs many separate WordPress sites from one normal WordPress install. The free plugin creates the sites and sends visitors to the right one. Pro gives each site its own database, plugins, themes and backups, and WaaS lets your customers sign up and pay for a site on their own.
@@ -76,7 +76,7 @@ Not sure GrabWP can do a specific thing yet? Check the public [roadmap](https://
 
 Most hosting where you control your own files and settings works. Run through this short list:
 
-1. **WordPress 5.0 or newer** and **PHP 7.4 or newer**.
+1. **WordPress 5.0 or newer** for the free plugin, **WordPress 5.9 or newer** for Pro 1.1.22+ (and WaaS, which requires Pro), and **PHP 7.4 or newer**.
 2. **A normal single-site install**, not WordPress Multisite.
 3. **Write access** to `wp-config.php`, `wp-content/mu-plugins` and `wp-content/grabwp-tenancy`. GrabWP adds a small loader to `wp-config.php` and keeps its site data in that folder.
 4. **A server cron job.** WP-Cron is turned off on tenant sites by default, so scheduled jobs (backups, renewals, emails) need a real cron job on the server.
@@ -100,13 +100,13 @@ Plan prices live on the [pricing page](https://grabwp.com/pricing). The terms ar
 
 **What one licence covers.** One Pro licence covers one WordPress installation: your main site and every tenant site it runs. You do not need a licence per tenant. Every Pro plan includes every Pro feature.
 
-**Activating.** After you buy, you get an email with a link to the customer portal, where you download Pro and find your licence key. The key starts with `GRABWPPRO-`. Enter it on **Tenancy > License**.
+**Activating.** If you bought directly from GrabWP, you get an email with a link to the customer portal, where you download Pro and find your `GRABWPPRO-` licence key. If you bought on WPBay, use the purchase code from **My Downloads** on WPBay (since Pro 1.1.23). Enter either one on **Tenancy > License** on your main site.
 
 **Moving to another site.** On **Tenancy > License**, click **Revoke license**, then activate the same key on the new install.
 
 **Cancelling.** Cancel any time from the customer portal. There is no long-term contract. You keep access until the end of the period you already paid for, and your sites keep running.
 
-**When a licence ends.** Pro keeps working on your sites. You stop getting Pro updates: when a new version is out, wp-admin shows a notice with a `Renew your license` link.
+**When a licence ends.** Pro keeps working on your sites. You stop getting Pro updates: when a new version is out, wp-admin shows a notice with a `Renew your license` link that opens **Tenancy > License** in wp-admin (since Pro 1.1.22).
 
 **Refunds.** Because every recurring plan starts with a free trial, payments are not refunded. Use the trial to test GrabWP on your own hosting first.
 

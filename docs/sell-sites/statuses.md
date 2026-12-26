@@ -3,7 +3,7 @@ title: "Statuses"
 description: "Lookup tables for subscription statuses and what they do to a site, suspension reasons, site build states, invoice, service, discount and license statuses, and clone and backup steps."
 sidebar_label: "Statuses"
 tags: [reference, subscriptions, billing, license, backup, plan-waas, plan-pro, addon, for-operator, for-cs]
-last_verified_date: "2026-10-30"
+last_verified_date: "2026-12-26"
 ---
 
 **Short answer:** this page lists every status you meet when selling sites: the subscription badges and what each does to the customer's site, why a site was paused, where a site build is, and the invoice, service, discount and license statuses. Use it to answer "why does my customer see this?".
@@ -94,10 +94,10 @@ With the GrabWP Tenancy Discounts add-on, the **Status** column on **Waas > Disc
 
 ## Pro license statuses
 
-On **Tenancy > License** (keys start with `GRABWPPRO-`):
+On **Tenancy > License** (accepts a `GRABWPPRO-` key or, since Pro 1.1.23, a WPBay purchase code):
 
-- On your site: `active` or `inactive`.
-- From the license server: `granted`, `revoked`, `disabled` or `expired`.
+- On your site: `active`, `inactive` or `invalid`.
+- From the license server: `granted`, `revoked`, `disabled` or `expired` (`GRABWPPRO-` keys via Polar); `granted`, `revoked` or `expired` (WPBay purchase codes via `releases.grabwp.com`).
 
 An active license is needed to download and update the payment add-ons.
 
