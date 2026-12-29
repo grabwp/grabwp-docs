@@ -42,7 +42,6 @@
 }
 
 .theme-back-to-top-button {
-  right: auto !important;
-  left: 20px;
-  bottom: 20px;
+  right: 26px;
+  bottom: 96px;
 }
