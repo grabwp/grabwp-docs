@@ -38,7 +38,7 @@
 }
 
 .ahc-btn img[src*="plugin-toggle"] {
-  display: none !important;
+  opacity: 0 !important;
 }
 
 .theme-back-to-top-button {

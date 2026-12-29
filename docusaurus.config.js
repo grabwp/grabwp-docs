@@ -35,7 +35,7 @@ const config = {
     type: 'module',
     async: true,
     crossorigin: 'anonymous',
-    onload: "window.csmChatWidget?.init({webchatId:'11810303851476698',workspaceId:'11810294802015848',brandColor:'#2563eb'})",
+    onload: "const init=()=>window.csmChatWidget?.init({webchatId:'11810303851476698',workspaceId:'11810294802015848',brandColor:'#2563eb'});document.body?init():document.addEventListener('DOMContentLoaded',init,{once:true})",
   }],
 
   // Even if you don't use internationalization, you can use this field to set
