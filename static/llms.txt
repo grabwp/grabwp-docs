@@ -84,7 +84,7 @@ This is the index for AI agents; released product behaviour wins over docs, and 
 
 - https://docs.grabwp.com/manage-sites/where-site-data-lives : Where site data lives
   Short answer: GrabWP keeps everything about your sites in one data folder, by default wp-content/grabwp-tenancy. Each site has a subfolder named after its ID. Pro adds a config folder and, for SQLite sites, a database folder. Tenancy > Status warns if a folder is missing or in a risky place.
-  Anchors: none
+  Anchors: #move-to-another-server
 
 ## Sell sites
 
