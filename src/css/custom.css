@@ -30,3 +30,19 @@
 }
 
 
+
+.ahc-btn {
+  background: transparent url('/img/mai-avatar.webp') center / cover no-repeat !important;
+  overflow: hidden;
+  image-rendering: pixelated;
+}
+
+.ahc-btn img[src*="plugin-toggle"] {
+  display: none !important;
+}
+
+.theme-back-to-top-button {
+  right: auto !important;
+  left: 20px;
+  bottom: 20px;
+}
